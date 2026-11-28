@@ -1,0 +1,126 @@
+# ==========================================
+# ENVIRONMENT VARIABLES / SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# Certificates and private keys
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+
+# ==========================================
+# NODE.JS / REACT / TYPESCRIPT
+# ==========================================
+node_modules/
+dist/
+build/
+.vite/
+.turbo/
+.next/
+coverage/
+
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Package manager cache
+.npm/
+.pnpm-store/
+.yarn/cache/
+
+# ==========================================
+# C# / .NET / ASP.NET CORE
+# ==========================================
+[Bb]in/
+[Oo]bj/
+[Ll]ogs/
+*.log
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code workspace
+.vscode/
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# .NET generated files
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ==========================================
+# POSTGRESQL / DATABASE
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+
+# Local database storage
+data/
+volumes/
+postgres-data/
+
+# ==========================================
+# DOCKER
+# ==========================================
+.docker/
+docker-data/
+
+# ==========================================
+# OLLAMA / AI MODELS
+# ==========================================
+models/
+*.gguf
+*.safetensors
+*.bin
+
+# Local AI cache
+ollama-data/
+
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
+*.tmp
+*.temp
+*.swp
+*.bak
+*.orig
+*.cache
+
+# ==========================================
+# TEST / COVERAGE
+# ==========================================
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
