@@ -1,0 +1,15 @@
+
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+.git/
+.gitignore
+
+Dockerfile*
+docker-compose*
+.env
