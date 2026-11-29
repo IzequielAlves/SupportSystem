@@ -1,3 +1,5 @@
+var isTesting = true;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
@@ -16,7 +18,7 @@ var app = builder.Build();
 
 var isDevelopment = app.Environment.IsDevelopment();
 
-if (isDevelopment)
+if (isDevelopment || isTesting)
 {
     app.UseSwagger();
     app.UseSwaggerUI();
