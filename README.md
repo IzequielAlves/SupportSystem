@@ -62,7 +62,7 @@ The main objective is to demonstrate a local AI application on a real usage prog
 
 # Technologies Used
 
-| Tecnologia         | Finalidade                 |
+| Technologie        | Why i'm using              |
 | ------------------ | -------------------------- |
 | C# / ASP\.NET Core | Backend and domain rules   |
 | React + TypeScript | Frontend / User interface  |
