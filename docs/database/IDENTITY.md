@@ -16,7 +16,7 @@ This table stores all platform users. Requesters and agents are differentiated b
 | Display_Name | Varchar(50) | User display name                  |
 | Username     | Varchar(50) | Username used to log in            |
 | Password     | Char(60)    | Password hashed using BCrypt       |
-| Pfp_Color    | Char(6)     | Color used for the profile picture |
+| Pfp_Color    | Char(7)     | Color used for the profile picture |
 | Created_At   | Date        | User creation date                 |
 | Deleted_At   | Date        | User deletion date                 |
 | Active       | Bool        | Whether the user account is active |

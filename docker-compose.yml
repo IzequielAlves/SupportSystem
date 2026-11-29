@@ -7,6 +7,10 @@ services:
     ports:
       - "8080:8080"
     environment:
+      DB_NAME: ${DB_NAME:-local_db_name}
+      DB_USER: ${DB_USER:-local_dev_user}
+      DB_PASSWORD: ${DB_PASSWORD:-local_dev_password}
+      AI_MODEL: ${AI_MODEL:-qwen3.5:0.8b}
       ASPNETCORE_ENVIRONMENT: Development
     depends_on:
       postgres:
@@ -19,9 +23,9 @@ services:
     image: postgres:17
     container_name: supportsystem-postgres
     environment:
-      POSTGRES_DB: supportsystem
-      POSTGRES_USER: supportsystem
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_dev_password}
+      POSTGRES_DB: ${DB_NAME:-local_dev_name}
+      POSTGRES_USER: ${DB_USER:-local_dev_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-local_dev_password}
     ports:
       - "5432:5432"
     volumes:
@@ -57,10 +61,10 @@ services:
           sleep 2
         done
 
-        echo "Baixando Qwen 3.5 0.8B..."
-        ollama pull qwen3.5:0.8b
+        echo "Baixando o modelo Qwen selecionado..."
+        ollama pull ${AI_MODEL:-qwen3.5:0.8b}
 
-        echo "Qwen 3.5 0.8B instalado com sucesso!"
+        echo "Qwen instalado com sucesso!"
     restart: "no"
 
 volumes:
