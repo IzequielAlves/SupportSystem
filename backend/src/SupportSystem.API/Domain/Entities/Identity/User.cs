@@ -14,5 +14,6 @@ namespace SupportSystem.API.Domain.Entities.Identity
         public DateTime CreatedAt { get; set; }
         public DateTime DeletedAt { get; set; }
         public bool Active { get; set; }
+        public Position UserPosition = new();
     }
 }
