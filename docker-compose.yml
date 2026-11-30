@@ -21,7 +21,7 @@ services:
     restart: unless-stopped
 
   postgres:
-    image: postgres:17
+    image: postgres:18
     container_name: supportsystem-postgres
     environment:
       POSTGRES_DB: ${DB_NAME:-local_dev_name}
@@ -30,7 +30,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U supportsystem -d supportsystem"]
       interval: 10s
