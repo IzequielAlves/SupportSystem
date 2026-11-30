@@ -1,3 +1,6 @@
+using SupportSystem.API.Application.Services;
+using SupportSystem.API.Inftastructure.Persistence.Dapper;
+
 var isTesting = true;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,10 +17,15 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
+builder.Services.AddControllersWithViews();
+
+MapScoped.Map(builder.Services);
+
+// ----
+
 var app = builder.Build();
 
 var isDevelopment = app.Environment.IsDevelopment();
-
 if (isDevelopment || isTesting)
 {
     app.UseSwagger();
@@ -25,7 +33,10 @@ if (isDevelopment || isTesting)
 }
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
 app.UseAuthorization();
+
 app.MapControllers();
 
 app.Run();
