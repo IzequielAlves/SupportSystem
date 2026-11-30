@@ -32,7 +32,11 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U supportsystem -d supportsystem"]
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${DB_USER:-local_dev_user} -d ${DB_NAME:-local_dev_name}",
+        ]
       interval: 10s
       timeout: 5s
       retries: 5
