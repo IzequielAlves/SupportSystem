@@ -1,4 +1,4 @@
-﻿namespace SupportSystem.API.Domain.Entities.Exceptions
+﻿namespace SupportSystem.API.Domain.Exceptions
 {
     public class IncorrectPasswordException : Exception
     {
