@@ -4,7 +4,7 @@ namespace SupportSystem.API.Inftastructure.Persistence.Dapper.Identity
 {
     public interface IAuthenticationRepository
     {
-        public Task Auth(LoginRequestDTO loginRequest);
+        public Task<LoginReturnDTO> Auth(LoginRequestDTO loginRequest);
         public Task RefreshToken(RefreshSessionDTO refreshRequest);
     }
 }

@@ -1,8 +1,8 @@
 ﻿using Dapper;
 using SupportSystem.API.Application.DTOs.Identity;
-using SupportSystem.API.Application.Services;
-using SupportSystem.API.Domain.Entities.Exceptions;
+using SupportSystem.API.Application.Services.Auth;
 using SupportSystem.API.Domain.Entities.Identity;
+using SupportSystem.API.Domain.Exceptions;
 using SupportSystem.API.Inftastructure.Security;
 
 namespace SupportSystem.API.Inftastructure.Persistence.Dapper.Identity
@@ -17,7 +17,7 @@ namespace SupportSystem.API.Inftastructure.Persistence.Dapper.Identity
             _passwordHasher = passwordHasher;
         } 
         
-        public async Task Auth(LoginRequestDTO loginRequest)
+        public async Task<LoginReturnDTO> Auth(LoginRequestDTO loginRequest)
         {
             var connection = _dbFactory.CreateConnection();
             await connection.OpenAsync();
@@ -36,7 +36,15 @@ namespace SupportSystem.API.Inftastructure.Persistence.Dapper.Identity
 
             if (!isPasswordCorrect) throw new IncorrectPasswordException();
 
-            TokenService.GenerateToken(user);
+            var token = TokenService.GenerateToken(user);
+
+            return new()
+            {
+                Token = token,
+                RefreshToken = "",
+                DisplayName = user.DisplayName,
+                UserPfpColor = user.PfpColor,
+            };
         }
 
         public async Task RefreshToken(RefreshSessionDTO refreshRequest)

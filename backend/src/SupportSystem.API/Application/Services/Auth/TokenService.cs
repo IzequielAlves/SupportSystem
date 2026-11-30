@@ -1,11 +1,11 @@
 ﻿using Microsoft.IdentityModel.Tokens;
-using SupportSystem.API.Domain.Entities.Exceptions;
 using SupportSystem.API.Domain.Entities.Identity;
+using SupportSystem.API.Domain.Exceptions;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
-namespace SupportSystem.API.Application.Services
+namespace SupportSystem.API.Application.Services.Auth
 {
     public static class TokenService
     {

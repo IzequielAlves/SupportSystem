@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
-using SupportSystem.API.Domain.Entities.Exceptions;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using SupportSystem.API.Domain.Exceptions;
 
-namespace SupportSystem.API.Application.Services
+namespace SupportSystem.API.Application.Services.Auth
 {
     public static class ConfigureAuthentication
     {
