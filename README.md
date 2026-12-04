@@ -5,7 +5,7 @@
     </a>
     <a href="./README.pt-br.md">
         <img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons/flags/4x3/br.svg" width="20">
-        Português (pt-br)
+        Português (pt-BR)
     </a>
 </p>
 
@@ -70,6 +70,10 @@ The main objective is to demonstrate a local AI application on a real usage prog
 | Ollama             | Local AI execution         |
 | Qwen               | AI model used              |
 | Docker             | Facilitates implementation |
+
+# System Documentation
+
+You can read our documentation at [here](./docs/en-US/DOCS.MD).
 
 # Installation and execution
 

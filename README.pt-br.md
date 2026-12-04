@@ -5,7 +5,7 @@
     </a>
     <a href="./README.pt-br.md">
         <img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons/flags/4x3/br.svg" width="20">
-        Português (pt-br)
+        Português (pt-BR)
     </a>
 </p>
 
@@ -71,6 +71,10 @@ O objetivo principal é demonstrar a aplicação de uma Inteligência Artificial
 | Ollama             | Execução local do modelo de IA    |
 | Qwen               | Modelo de IA usado para a triagem |
 | Docker             | Facilitar a implementação         |
+
+# Documentação
+
+Você pode acompanhar toda a documentação da arquitetura do projeto [aqui](./docs/pt-BR/DOCS.MD).
 
 # Instalação e Execução
 
