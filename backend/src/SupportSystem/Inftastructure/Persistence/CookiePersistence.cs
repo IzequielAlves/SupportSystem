@@ -1,4 +1,5 @@
 ﻿using SupportSystem.Application.Interfaces.Persistence;
+using SupportSystem.Domain.Exceptions;
 
 namespace SupportSystem.Inftastructure.Persistence
 {
@@ -27,6 +28,12 @@ namespace SupportSystem.Inftastructure.Persistence
         public async Task RemoveCookieAsync(string key, HttpContext context) 
         {
             context.Response.Cookies.Delete(key);
+        }
+
+        public async Task<string> GetCookieAsync(string key, HttpContext context)
+        {
+            return context.Request.Cookies[key] 
+                ?? throw new NotFoundException("requested cookie");
         }
 
         private CookieOptions PublicCookie()

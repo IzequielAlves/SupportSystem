@@ -6,7 +6,7 @@
         public string Password { get; set; } = string.Empty;
     }
 
-    public class LoginReturnDTO
+    public class SessionReturnDTO
     {
         public string Token { get; set; } = string.Empty;
         public string RefreshToken { get; set; } = string.Empty;

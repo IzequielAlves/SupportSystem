@@ -21,14 +21,21 @@ namespace SupportSystem.Inftastructure.Persistence.Dapper.Identity
 
             const string query = @"SELECT * FROM identity.user WHERE username = @Username";
 
-            var user = await _dbSession.Connection.QueryFirstOrDefaultAsync<User>(query, new { Username = username });
-
-            if (user == null)
-                throw new NotFoundException("user");
+            var user = await _dbSession.Connection.QueryFirstOrDefaultAsync<User>(query, new { Username = username })
+                    ?? throw new NotFoundException("user");
 
             return user;
         }
 
+        public async Task<User> GetUserByIdAsync(Guid userId)
+        {
+            const string query = @"SELECT * FROM identity.user WHERE id = @UserId";
+
+            var user = await _dbSession.Connection.QueryFirstOrDefaultAsync<User>(query, new { UserId = userId }) 
+                ?? throw new NotFoundException("user");
+
+            return user;
+        }
         public async Task GetUsersPaged(int page, bool active)
         {
 

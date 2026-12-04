@@ -1,8 +1,10 @@
-﻿using SupportSystem.Application.DTOs.Identity;
+﻿using Microsoft.IdentityModel.Tokens;
+using SupportSystem.Application.DTOs.Identity;
 using SupportSystem.Application.Interfaces.Persistence;
 using SupportSystem.Application.Interfaces.Persistence.Identity;
 using SupportSystem.Domain.Exceptions;
 using SupportSystem.Inftastructure.Security;
+using System.Security.Claims;
 
 namespace SupportSystem.Application.Services.Auth
 {
@@ -21,7 +23,7 @@ namespace SupportSystem.Application.Services.Auth
             _refreshTokenRepository = refreshTokenRepository;
         }
 
-        public async Task<LoginReturnDTO> Login(LoginRequestDTO loginRequest)
+        public async Task<SessionReturnDTO> Login(LoginRequestDTO loginRequest)
         {
             if (string.IsNullOrEmpty(loginRequest.Password)
                     || string.IsNullOrEmpty(loginRequest.Username))
@@ -48,10 +50,54 @@ namespace SupportSystem.Application.Services.Auth
 
                 await _unitOfWork.CommitTransactionAsync();
 
-                return new LoginReturnDTO
+                return new SessionReturnDTO
                 {
                     Token = token,
                     RefreshToken = refreshToken,
+                    UserPfpColor = user.PfpColor,
+                    DisplayName = user.DisplayName,
+                };
+            }
+            catch
+            {
+                await _unitOfWork.RollbackTransactionAsync();
+                throw;
+            }
+        }
+
+        public async Task<SessionReturnDTO> RefreshSession(string jwtToken, string refreshToken)
+        {
+            try
+            {
+                await _unitOfWork.BeginTransactionAsync();
+
+                // principal extraction
+                var principal = TokenService.GetPrincipalFromToken(jwtToken);
+                var userIdString = principal.FindFirst(ClaimTypes.NameIdentifier)?.Value
+                ?? throw new SecurityTokenException("Invalid access token");
+
+                var userId = Guid.Parse(userIdString);
+
+                // refresh token validation
+                var validRefreshToken = await _refreshTokenRepository.GetRefreshTokenAsync(userId);
+                if (validRefreshToken != refreshToken)
+                    throw new SecurityTokenException("invalid refresh token");
+
+                var user = await _userRepository.GetUserByIdAsync(userId);
+
+                // new tokens
+                var newToken = TokenService.GenerateToken(user);
+                var newRefreshToken = TokenService.GenerateRefreshToken();
+
+                // token rotation
+                await _refreshTokenRepository.RotateRefreshTokenAsync(user.Id, newRefreshToken);
+
+                await _unitOfWork.CommitTransactionAsync();
+
+                return new SessionReturnDTO
+                {
+                    Token = newToken,
+                    RefreshToken = newRefreshToken,
                     UserPfpColor = user.PfpColor,
                     DisplayName = user.DisplayName,
                 };

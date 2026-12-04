@@ -1,4 +1,5 @@
 ﻿using Dapper;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.IdentityModel.Tokens;
 using Npgsql;
 using SupportSystem.Application.DTOs.Identity;
@@ -17,31 +18,18 @@ namespace SupportSystem.Inftastructure.Persistence.Dapper.Identity
         private readonly int _maxRefreshAgeHours = 24;
         private readonly IDbSession _dbSession;
         public RefreshTokenRepository(IDbSession dbSession) => _dbSession = dbSession;
-       
-        private async Task<LoginReturnDTO> RefreshSession(RefreshSessionDTO refreshRequest)
+
+        public async Task RotateRefreshTokenAsync(Guid userId, string newRefreshToken)
         {
-            var principal = TokenService.GetPrincipalFromToken(refreshRequest.JwtToken);
-            var userIdString = principal.FindFirst(ClaimTypes.NameIdentifier)?.Value
-                ?? throw new SecurityTokenException("Invalid access token");
+            if (_dbSession.Transaction == null)
+                throw new InvalidOperationException("Transaction is not open");
 
-            var userId = Guid.Parse(userIdString);
+            const string query = @"UPDATE identity.refresh_token SET refresh_token = @NewRefreshToken WHERE user_id = @UserId";
 
-            var savedRefreshToken = await GetRefreshTokenAsync(userId);
+            int rowsAffected = await _dbSession.Connection.ExecuteAsync(query, new { NewRefreshToken = newRefreshToken, UserId = userId });
 
-            if (savedRefreshToken != refreshRequest.RefreshToken)
-                throw new SecurityTokenException("Invalid refresh token.");
-
-            await RemoveRefreshTokenAsync(userId);
-            var newJwtToken = TokenService.GenerateToken(principal.Claims);
-            var newRefreshToken = TokenService.GenerateRefreshToken();
-
-            await InsertRefreshTokenAsync(userId, newRefreshToken);
-
-            return new()
-            {
-                Token = newJwtToken,
-                RefreshToken = newRefreshToken,
-            };
+            if (rowsAffected != 1)
+                throw new Exception("Insert error");
         }
 
         public async Task RemoveRefreshTokenAsync(Guid userId)
@@ -77,7 +65,7 @@ namespace SupportSystem.Inftastructure.Persistence.Dapper.Identity
                 throw new InvalidOperationException("Transaction is not open");
 
             var maxAge = DateTime.Now.AddHours(_maxRefreshAgeHours);
-            int results = await _dbSession.Connection.ExecuteAsync(query,
+            int rowsAffected = await _dbSession.Connection.ExecuteAsync(query,
                 new
                 {
                     UserId = userId,
@@ -86,7 +74,7 @@ namespace SupportSystem.Inftastructure.Persistence.Dapper.Identity
                 }, 
                 _dbSession.Transaction);
 
-            if (results != 1)
+            if (rowsAffected != 1)
                 throw new Exception("Insert error");
         }
     }

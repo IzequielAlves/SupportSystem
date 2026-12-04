@@ -2,7 +2,9 @@
 {
     public interface IRefreshTokenRepository
     {
-        public Task RemoveRefreshTokenAsync(Guid userId);
+        Task RemoveRefreshTokenAsync(Guid userId);
         Task InsertRefreshTokenAsync(Guid userId, string refreshToken);
+        Task<string> GetRefreshTokenAsync(Guid userId);
+        Task RotateRefreshTokenAsync(Guid userId, string newRefreshToken);
     }
 }

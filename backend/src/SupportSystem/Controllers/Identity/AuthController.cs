@@ -33,7 +33,7 @@ namespace SupportSystem.Controllers.Identity
                 var loginData = await _auth.Login(loginRequest);
 
                 // appending cookies
-                await _cookie.AddCookieAsync(CookiePrivacyOption.PrivateCookie, "token", loginData.Token, HttpContext);
+                await _cookie.AddCookieAsync(CookiePrivacyOption.PrivateCookie, "jwt_token", loginData.Token, HttpContext);
                 await _cookie.AddCookieAsync(CookiePrivacyOption.PrivateCookie, "refresh_token", loginData.RefreshToken, HttpContext);
                 await _cookie.AddCookieAsync(CookiePrivacyOption.PublicCookie, "username", loginData.DisplayName, HttpContext);
                 await _cookie.AddCookieAsync(CookiePrivacyOption.PublicCookie, "pfp_color", loginData.UserPfpColor, HttpContext);
@@ -56,15 +56,26 @@ namespace SupportSystem.Controllers.Identity
 
         [HttpPost]
         [Route("refresh")]
-        public async Task<IActionResult> Refresh([FromBody] RefreshSessionDTO refreshRequest)
+        public async Task<IActionResult> Refresh()
         {
             try
             {
-                return Ok();
+                var jwtToken = await _cookie.GetCookieAsync("jwt_token", HttpContext);
+                var refreshToken = await _cookie.GetCookieAsync("refresh_token", HttpContext);
+
+                var loginData = await _auth.RefreshSession(jwtToken, refreshToken);
+
+                // appending cookies
+                await _cookie.AddCookieAsync(CookiePrivacyOption.PrivateCookie, "jwt_token", loginData.Token, HttpContext);
+                await _cookie.AddCookieAsync(CookiePrivacyOption.PrivateCookie, "refresh_token", loginData.RefreshToken, HttpContext);
+                await _cookie.AddCookieAsync(CookiePrivacyOption.PublicCookie, "username", loginData.DisplayName, HttpContext);
+                await _cookie.AddCookieAsync(CookiePrivacyOption.PublicCookie, "pfp_color", loginData.UserPfpColor, HttpContext);
+
+                return Ok(new { message = "Refresh completed successfully." });
             }
             catch
             {
-                return StatusCode(500, new { message = "Internal server error." });
+                return Unauthorized();
             }
         }
 
