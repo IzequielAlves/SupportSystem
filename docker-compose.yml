@@ -20,6 +20,17 @@ services:
         condition: service_completed_successfully
     restart: unless-stopped
 
+  web:
+    build:
+      context: ./frontend/SupportSystem
+      dockerfile: Dockerfile
+    container_name: supportsystem-web
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
   postgres:
     image: postgres:18
     container_name: supportsystem-postgres
